@@ -11,6 +11,10 @@ const routes: Routes = [
     redirectTo: 'home',
     pathMatch: 'full'
   },
+  {
+    path: 'home-screen',
+    loadChildren: () => import('./pages/home-screen/home-screen.module').then( m => m.HomeScreenPageModule)
+  },
 ];
 
 @NgModule({
