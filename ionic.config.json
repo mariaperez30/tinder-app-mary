@@ -1,0 +1,7 @@
+{
+  "name": "tinder-app-mary",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
