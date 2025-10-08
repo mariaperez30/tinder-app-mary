@@ -1,0 +1,72 @@
+.welcome-content {
+  --background: #fff;
+}
+
+.welcome-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 40px 0 20px 0;
+
+  .logo-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+
+    .tinder-logo {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #FD5564 0%, #FF655B 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(253, 85, 100, 0.3);
+
+      ion-icon {
+        font-size: 48px;
+        color: white;
+      }
+    }
+  }
+
+  .welcome-title {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 0 20px;
+
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      color: #000;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: #666;
+      margin: 0;
+    }
+  }
+
+  .rules-list {
+    flex: 1;
+    margin-bottom: 30px;
+  }
+
+  .button-container {
+    padding: 0 20px 20px 20px;
+
+    .agree-button {
+      --background: linear-gradient(90deg, #FD5564 0%, #FF8066 100%);
+      --background-hover: linear-gradient(90deg, #FD5564 0%, #FF8066 100%);
+      --background-activated: linear-gradient(90deg, #FC4455 0%, #FE7055 100%);
+      --box-shadow: 0 4px 12px rgba(253, 85, 100, 0.4);
+      font-size: 18px;
+      font-weight: 600;
+      text-transform: none;
+      height: 56px;
+      margin: 0;
+    }
+  }
+}

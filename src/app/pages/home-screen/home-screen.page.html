@@ -1,13 +1,50 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>homeScreen</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content class="welcome-content">
+  <div class="welcome-container">
+    
+    <!-- Logo Tinder -->
+    <div class="logo-container">
+      <div class="tinder-logo">
+        <ion-icon name="flame" color="danger"></ion-icon>
+      </div>
+    </div>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">homeScreen</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <!-- Welcome Title -->
+    <div class="welcome-title">
+      <h1>Welcome</h1>
+      <p class="subtitle">Please follow the house rules</p>
+    </div>
+
+    <!-- Rules List -->
+    <div class="rules-list">
+      <app-rule-item 
+        title="Be yourself"
+        description="Make sure your photos, age and bio are true to who you are."
+        icon="checkmark-circle-outline">
+      </app-rule-item>
+
+      <app-rule-item 
+        title="Stay safe"
+        description="Don't be too quick to give out personal information."
+        icon="checkmark-circle-outline">
+      </app-rule-item>
+
+      <app-rule-item 
+        title="Play it cool"
+        description="Respect others and treat them as you would like to be treated."
+        icon="checkmark-circle-outline">
+      </app-rule-item>
+    </div>
+
+    <!-- I Agree Button -->
+    <div class="button-container">
+      <ion-button 
+        expand="block" 
+        shape="round" 
+        class="agree-button"
+        (click)="onAgree()">
+        I Agree
+      </ion-button>
+    </div>
+
+  </div>
 </ion-content>

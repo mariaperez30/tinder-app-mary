@@ -15,6 +15,10 @@ const routes: Routes = [
     path: 'home-screen',
     loadChildren: () => import('./pages/home-screen/home-screen.module').then( m => m.HomeScreenPageModule)
   },
+  {
+    path: 'login',
+    loadChildren: () => import('./pages/login/login.module').then( m => m.LoginPageModule)
+  },
 ];
 
 @NgModule({
