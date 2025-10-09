@@ -15,6 +15,7 @@ export class HomeScreenPage implements OnInit {
   }
   onAgree() {
     console.log('User agreed to the rules');
+    this.router.navigate(['/login'])
     
   }
 

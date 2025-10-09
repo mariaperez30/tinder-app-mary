@@ -1,0 +1,227 @@
+.register-content {
+  --background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+}
+
+.register-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 20px 30px 30px 30px;
+
+  .logo-section {
+    text-align: center;
+    margin-bottom: 20px;
+
+    .tinder-logo {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #FD5564 0%, #FF655B 100%);
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(253, 85, 100, 0.3);
+      margin-bottom: 12px;
+
+      ion-icon {
+        font-size: 32px;
+        color: white;
+      }
+    }
+
+    .app-title {
+      font-size: 28px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #FD5564 0%, #FF655B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 0 0 6px 0;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #666;
+      margin: 0;
+    }
+  }
+
+  .register-form {
+    margin-bottom: 16px;
+
+    .input-group {
+      margin-bottom: 14px;
+
+      .input-item {
+        --background: #ffffff;
+        --border-radius: 12px;
+        --padding-start: 16px;
+        --padding-end: 16px;
+        border: 1px solid #e0e0e0;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+        ion-icon {
+          color: #999;
+          font-size: 20px;
+          margin-right: 12px;
+
+          &.password-toggle {
+            cursor: pointer;
+            margin-right: 0;
+            
+            &:hover {
+              color: #FD5564;
+            }
+          }
+        }
+
+        ion-input, ion-select {
+          --padding-start: 0;
+          font-size: 15px;
+        }
+
+        &:focus-within {
+          border-color: #FD5564;
+          box-shadow: 0 2px 12px rgba(253, 85, 100, 0.15);
+        }
+      }
+    }
+
+    .terms-checkbox {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      padding: 0 4px;
+
+      ion-checkbox {
+        margin-right: 12px;
+        --size: 20px;
+        --checkbox-background-checked: #FD5564;
+        --border-color-checked: #FD5564;
+      }
+
+      label {
+        font-size: 13px;
+        color: #666;
+        line-height: 1.4;
+
+        a {
+          color: #FD5564;
+          font-weight: 600;
+          text-decoration: none;
+          cursor: pointer;
+
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+
+    .register-button {
+      --background: linear-gradient(90deg, #FD5564 0%, #FF8066 100%);
+      --background-hover: linear-gradient(90deg, #FD5564 0%, #FF8066 100%);
+      --background-activated: linear-gradient(90deg, #FC4455 0%, #FE7055 100%);
+      --box-shadow: 0 4px 16px rgba(253, 85, 100, 0.4);
+      
+      font-size: 16px;
+      font-weight: 600;
+      text-transform: none;
+      height: 52px;
+      margin-top: 8px;
+
+      &:disabled {
+        --background: #ccc;
+        --box-shadow: none;
+      }
+    }
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+
+    &::before,
+    &::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e0e0e0;
+    }
+
+    span {
+      padding: 0 16px;
+      color: #999;
+      font-size: 14px;
+      font-weight: 500;
+    }
+  }
+
+  .social-register {
+    margin-bottom: 20px;
+
+    .social-button {
+      --border-width: 1.5px;
+      --border-color: #e0e0e0;
+      --color: #1a1a1a;
+      
+      font-size: 15px;
+      font-weight: 600;
+      text-transform: none;
+      height: 50px;
+      margin-bottom: 12px;
+
+      ion-icon {
+        font-size: 20px;
+        margin-right: 8px;
+      }
+
+      &.google {
+        ion-icon {
+          color: #DB4437;
+        }
+
+        &:hover {
+          --border-color: #DB4437;
+          --color: #DB4437;
+        }
+      }
+
+      &.facebook {
+        ion-icon {
+          color: #4267B2;
+        }
+
+        &:hover {
+          --border-color: #4267B2;
+          --color: #4267B2;
+        }
+      }
+    }
+  }
+
+  .login-link {
+    text-align: center;
+    margin-top: auto;
+    padding-top: 16px;
+
+    p {
+      color: #666;
+      font-size: 15px;
+      margin: 0;
+
+      a {
+        color: #FD5564;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+}
