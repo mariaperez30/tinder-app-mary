@@ -95,6 +95,22 @@
         </ion-item>
       </div>
 
+      <!-- Passions/Gustos -->
+<div class="input-group">
+  <label class="passions-title">Passions</label>
+  <p class="passions-subtitle">
+  tell me your tastes
+  </p>
+  <div class="passions-container">
+    <ion-chip 
+      *ngFor="let passion of passions" 
+      [color]="selectedPassions.includes(passion) ? 'primary' : 'light'"
+      (click)="togglePassion(passion)">
+      {{ passion }}
+    </ion-chip>
+  </div>
+</div>
+
        
       <div class="terms-checkbox">
         <ion-checkbox 

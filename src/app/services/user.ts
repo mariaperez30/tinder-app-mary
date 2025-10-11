@@ -17,7 +17,6 @@ export class UserService {
 
   constructor(private firestore: Firestore) {}
 
-  // Función para limpiar campos undefined (ES5/ES2015 compatible)
   private cleanObject(obj: any): any {
     const cleanObj: any = {};
     Object.keys(obj).forEach(key => {

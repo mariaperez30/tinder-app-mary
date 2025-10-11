@@ -1,0 +1,42 @@
+<ion-content>
+  <div class="profile-container">
+    <div class="profile-logo">
+      <ion-icon name="flame"></ion-icon>
+    </div>
+    <h2 class="profile-title">Profile</h2>
+    <img [src]="profile.photoURL || defaultPhoto" class="profile-photo" />
+
+    <ion-item>
+      <ion-label position="stacked">First name</ion-label>
+      <ion-input [(ngModel)]="profile.firstName"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="stacked">Last name</ion-label>
+      <ion-input [(ngModel)]="profile.lastName"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="stacked">Country</ion-label>
+      <ion-input [(ngModel)]="profile.country"></ion-input>
+    </ion-item>
+
+    <label class="passions-title">Passions</label>
+    <div class="passions-container">
+      <ion-chip *ngFor="let passion of passions"
+        [color]="profile.interests.includes(passion) ? 'primary' : 'light'"
+        (click)="togglePassion(passion)">
+        {{ passion }}
+      </ion-chip>
+      <ion-button fill="clear" (click)="addPassion()">
+        <ion-icon name="add-circle-outline"></ion-icon>
+      </ion-button>
+    </div>
+
+    <h3>Add media</h3>
+    <input type="file" accept="image/*" hidden #fileInput (change)="onFileSelected($event)" />
+    <ion-button fill="outline" (click)="fileInput.click()">
+      <ion-icon name="images-outline"></ion-icon>
+    </ion-button>
+
+    <ion-button expand="block" (click)="saveProfile()">Save Changes</ion-button>
+  </div>
+</ion-content>

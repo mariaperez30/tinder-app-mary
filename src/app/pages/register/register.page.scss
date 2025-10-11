@@ -46,6 +46,16 @@
     }
   }
 
+  .passions-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.passions-title { font-weight: bold; font-size: 1.1em; }
+.passions-subtitle { font-size: 0.95em; color: #e01515; margin-bottom: 8px; }
+ion-chip { cursor: pointer; }
+
   .register-form {
     margin-bottom: 16px;
 

@@ -1,0 +1,80 @@
+.profile-container {
+  padding: 24px;
+  max-width: 400px;
+  margin: 0 auto;
+  background: #e896b7d6;
+  border-radius: 22px;
+  box-shadow: 0 4px 24px rgba(220, 54, 70, 0.08);
+}
+
+.profile-logo {
+  text-align: center;
+  margin-bottom: 8px;
+}
+.profile-logo ion-icon {
+  font-size: 48px;
+  color: #ff385c;
+}
+
+.profile-title {
+  text-align: center;
+  color: #ff385c;
+  font-size: 2em;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+.profile-photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 20px;
+  display: block;
+  margin: 0 auto 18px auto;
+  object-fit: cover;
+  box-shadow: 0 2px 12px rgba(220, 54, 70, 0.11);
+  border: 3px solid #ff385c;
+}
+
+.passions-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+  justify-content: center;
+}
+
+.passions-title {
+  font-weight: bold;
+  margin-top: 16px;
+  color: #ff385c;
+  text-align: center;
+  display: block;
+}
+
+ion-chip {
+  font-size: 1em;
+  padding: 0 12px;
+  min-height: 32px;
+}
+
+ion-item {
+  --color: #ff385c;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  --background: #fff5f7;
+}
+
+ion-label {
+  color: #ff385c;
+}
+
+ion-button {
+  margin-top: 18px;
+}
+
+h3 {
+  color: #ff385c;
+  text-align: center;
+  margin-top: 24px;
+  margin-bottom: 8px;
+}

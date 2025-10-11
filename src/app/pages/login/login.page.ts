@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthService } from '../../services/auth';  // ← Cambiar aquí (sin .service)
+import { AuthService } from '../../services/auth';  
 import { AlertController, LoadingController } from '@ionic/angular';
 
 @Component({
