@@ -37,37 +37,41 @@ export class RegisterPage implements OnInit {
     this.showPassword = !this.showPassword;
   }
 
-  async onRegister() {
-    if (!this.validateForm()) {
-      return;
-    }
-
-    if (!this.acceptTerms) {
-      this.showAlert('Terms Required', 'Please accept the terms and conditions');
-      return;
-    }
-
-    const loading = await this.loadingController.create({
-      message: 'Creating your account...',
-      spinner: 'crescent'
-    });
-    await loading.present();
-
-    try {
-      await this.authService.register(this.registerData);
-      await loading.dismiss();
-      
-     
-      await this.showAlert(
-        'Account Created!', 
-        'A verification email has been sent. Please verify your email to continue.',
-        true
-      );
-    } catch (error: any) {
-      await loading.dismiss();
-      this.showAlert('Registration Failed', error.message);
-    }
+ async onRegister() {
+  console.log("entrando al resgistro")
+  if (!this.validateForm()) {
+    return;
   }
+
+  if (!this.acceptTerms) {
+    this.showAlert('Terms Required', 'Please accept the terms and conditions');
+    return;
+  }
+
+
+console.log("entrando al try")
+  try {
+    console.log("entreeeeeeee")
+    const loading = await this.loadingController.create({
+    message: 'Creating your account...',
+    spinner: 'crescent'
+  });
+  await loading.present();
+  console.log("cargando")
+    await this.authService.register(this.registerData);
+    await loading.dismiss(); // Quita el loading al terminar
+     console.log("ya cargo")
+    await this.showAlert(
+      'Account Created!', 
+      'A verification email has been sent. Please verify your email to continue.',
+      true
+    );
+  } catch (error: any) {
+    this.showAlert('Registration Failed', error.message);
+
+  }
+
+}
 
   async onGoogleRegister() {
     if (!this.acceptTerms) {
@@ -91,7 +95,6 @@ export class RegisterPage implements OnInit {
     }
   }
 
-  
 
   onLogin() {
     this.router.navigate(['/login']);

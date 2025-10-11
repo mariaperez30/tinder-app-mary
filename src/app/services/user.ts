@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { 
   Firestore, 
-  collection, 
   doc, 
   setDoc, 
   getDoc, 
@@ -14,22 +13,33 @@ import { UserProfile } from '../models/user.model';
   providedIn: 'root'
 })
 export class UserService {
-
   private usersCollection = 'users';
 
   constructor(private firestore: Firestore) {}
 
+  // Función para limpiar campos undefined (ES5/ES2015 compatible)
+  private cleanObject(obj: any): any {
+    const cleanObj: any = {};
+    Object.keys(obj).forEach(key => {
+      if (obj[key] !== undefined) cleanObj[key] = obj[key];
+    });
+    return cleanObj;
+  }
+
   async createUserProfile(uid: string, data: Partial<UserProfile>): Promise<void> {
     try {
       const userRef = doc(this.firestore, `${this.usersCollection}/${uid}`);
+
+      const cleanData = this.cleanObject(data);
+
       const profileData = {
-        ...data,
+        ...cleanData,
         uid,
         createdAt: Timestamp.now(),
         updatedAt: Timestamp.now(),
         lastActive: Timestamp.now()
       };
-      
+
       await setDoc(userRef, profileData);
       console.log('User profile created:', uid);
     } catch (error) {
@@ -42,7 +52,7 @@ export class UserService {
     try {
       const userRef = doc(this.firestore, `${this.usersCollection}/${uid}`);
       const userSnap = await getDoc(userRef);
-      
+
       if (userSnap.exists()) {
         return userSnap.data() as UserProfile;
       }
@@ -57,10 +67,10 @@ export class UserService {
     try {
       const userRef = doc(this.firestore, `${this.usersCollection}/${uid}`);
       const updateData = {
-        ...data,
+        ...this.cleanObject(data),
         updatedAt: Timestamp.now()
       };
-      
+
       await updateDoc(userRef, updateData);
       console.log('User profile updated:', uid);
     } catch (error) {

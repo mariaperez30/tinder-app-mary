@@ -5,12 +5,9 @@ import {
   signInWithEmailAndPassword,
   signOut,
   sendPasswordResetEmail,
-  sendEmailVerification,
-  updateProfile,
   onAuthStateChanged,
   User,
   GoogleAuthProvider,
-  FacebookAuthProvider,
   signInWithPopup,
   UserCredential
 } from '@angular/fire/auth';
@@ -46,28 +43,8 @@ export class AuthService {
         data.password
       );
 
-      if (userCredential.user && data.displayName) {
-        await updateProfile(userCredential.user, {
-          displayName: data.displayName
-        });
-      }
 
-      if (userCredential.user) {
-        await sendEmailVerification(userCredential.user);
-      }
 
-      await this.userService.createUserProfile(userCredential.user.uid, {
-        uid: userCredential.user.uid,
-        email: data.email,
-        displayName: data.displayName,
-        age: data.age,
-        gender: data.gender as 'male' | 'female' | 'other' | undefined, 
-        photoURL: '',
-        interests: [],
-        photos: [],
-        createdAt: new Date(),
-        updatedAt: new Date()
-      });
 
       console.log('User registered successfully:', userCredential.user.uid);
       return userCredential;
@@ -120,33 +97,7 @@ export class AuthService {
     }
   }
 
-  async loginWithFacebook(): Promise<UserCredential> {
-    try {
-      const provider = new FacebookAuthProvider();
-      const userCredential = await signInWithPopup(this.auth, provider);
 
-      const profileExists = await this.userService.getUserProfile(userCredential.user.uid);
-      
-      if (!profileExists) {
-        await this.userService.createUserProfile(userCredential.user.uid, {
-          uid: userCredential.user.uid,
-          email: userCredential.user.email || '',
-          displayName: userCredential.user.displayName || '',
-          photoURL: userCredential.user.photoURL || '',
-          interests: [],
-          photos: [],
-          createdAt: new Date(),
-          updatedAt: new Date()
-        });
-      }
-
-      console.log('Facebook login successful:', userCredential.user.uid);
-      return userCredential;
-    } catch (error: any) {
-      console.error('Facebook login error:', error);
-      throw this.handleAuthError(error);
-    }
-  }
 
   async logout(): Promise<void> {
     try {
