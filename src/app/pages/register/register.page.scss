@@ -53,7 +53,7 @@
       margin-bottom: 14px;
 
       .input-item {
-        --background: #ffffff;
+        --background: #d42525;
         --border-radius: 12px;
         --padding-start: 16px;
         --padding-end: 16px;
@@ -189,16 +189,7 @@
         }
       }
 
-      &.facebook {
-        ion-icon {
-          color: #4267B2;
-        }
-
-        &:hover {
-          --border-color: #4267B2;
-          --color: #4267B2;
-        }
-      }
+     
     }
   }
 

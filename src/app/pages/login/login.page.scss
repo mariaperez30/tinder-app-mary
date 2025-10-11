@@ -1,0 +1,139 @@
+.login-bg,
+.login-content,
+.register-content {
+  --background: linear-gradient(135deg, #ff9966 0%, #ff5e62 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+}
+
+.logo-container,
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 50px;
+  margin-bottom: 30px;
+
+  .logo,
+  .tinder-logo {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #FD5564 0%, #FF655B 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(253, 85, 100, 0.3);
+    margin-bottom: 12px;
+
+    ion-icon {
+      font-size: 48px;
+      color: rgb(255, 255, 255);
+    }
+  }
+
+  .app-title {
+    font-size: 28px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #FD5564 0%, #FF655B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0 0 6px 0;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: #000000;
+    margin: 0;
+  }
+}
+
+.login-form,
+.register-form {
+  width: 90%;
+  max-width: 350px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.input-group {
+  margin-bottom: 12px;
+
+  .input-item {
+    --background: #0e0d0d;
+    --border-radius: 12px;
+    border: 1px solid #000000;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+
+    ion-icon {
+      color: #FD5564;
+      font-size: 20px;
+      margin-right: 8px;
+      &.password-toggle {
+        cursor: pointer;
+        &:hover {
+          color: #000000;
+        }
+      }
+    }
+    ion-input {
+      font-size: 15px;
+      --padding-start: 0;
+    }
+
+    &:focus-within {
+      border-color: #000000;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+    }
+  }
+}
+
+.signup-link,
+.login-link {
+  margin: 8px 0 16px 0;
+  text-align: center;
+  p, a {
+    color: #000000;
+    font-weight: bold;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}
+
+.login-btn,
+.register-button {
+  --background: linear-gradient(90deg, #ff9966 0%, #ff5e62 100%);
+  color: #000000;
+  font-weight: bold;
+  border-radius: 25px;
+  font-size: 16px;
+  margin-top: 12px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 20px 0;
+  &::before, &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #000000;
+  }
+  span {
+    padding: 0 16px;
+    color: #000000;
+    font-size: 14px;
+    font-weight: 500;
+  }
+}
+
+

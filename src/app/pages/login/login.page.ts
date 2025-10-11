@@ -51,39 +51,9 @@ export class LoginPage implements OnInit {
     }
   }
 
-  async onGoogleLogin() {
-    const loading = await this.loadingController.create({
-      message: 'Connecting with Google...',
-      spinner: 'crescent'
-    });
-    await loading.present();
+  
 
-    try {
-      await this.authService.loginWithGoogle();
-      await loading.dismiss();
-      this.router.navigate(['/home']);
-    } catch (error: any) {
-      await loading.dismiss();
-      this.showAlert('Login Failed', error.message);
-    }
-  }
-
-  async onFacebookLogin() {
-    const loading = await this.loadingController.create({
-      message: 'Connecting with Facebook...',
-      spinner: 'crescent'
-    });
-    await loading.present();
-
-    try {
-      await this.authService.loginWithFacebook();
-      await loading.dismiss();
-      this.router.navigate(['/home']);
-    } catch (error: any) {
-      await loading.dismiss();
-      this.showAlert('Login Failed', error.message);
-    }
-  }
+ 
 
   onForgotPassword() {
     console.log('Forgot password');

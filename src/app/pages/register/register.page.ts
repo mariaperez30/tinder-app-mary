@@ -91,27 +91,7 @@ export class RegisterPage implements OnInit {
     }
   }
 
-  async onFacebookRegister() {
-    if (!this.acceptTerms) {
-      this.showAlert('Terms Required', 'Please accept the terms and conditions');
-      return;
-    }
-
-    const loading = await this.loadingController.create({
-      message: 'Connecting with Facebook...',
-      spinner: 'crescent'
-    });
-    await loading.present();
-
-    try {
-      await this.authService.loginWithFacebook();
-      await loading.dismiss();
-      this.router.navigate(['/home']);
-    } catch (error: any) {
-      await loading.dismiss();
-      this.showAlert('Registration Failed', error.message);
-    }
-  }
+  
 
   onLogin() {
     this.router.navigate(['/login']);
